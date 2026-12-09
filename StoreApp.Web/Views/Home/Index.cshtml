@@ -31,9 +31,10 @@
         <ul class="pagination justify-content-center">
             @for (int i = 1; i <= Model.PageInfo.TotalPages; i++)
             {
-                <li class="page-item @(i == ViewData["CurrentPage"] as int? ? "active" : "")">
+                <li class="page-item @(i == Model.PageInfo.CurrentPage ? "active" : "")">
                     <a class="page-link" href="@Url.Action("Index", new { page = i })">@i</a>
                 </li>
             }
         </ul>
+    </nav>
 </main>

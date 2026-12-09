@@ -33,6 +33,7 @@ public class HomeController : Controller
             Products = products,
             PageInfo = new PageInfo
             {
+                CurrentPage = page,
                 TotalItems = _storeRepository.Products.Count(),
                 ItemsPerPage = PageSize
             } 
