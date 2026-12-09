@@ -6,23 +6,37 @@ namespace StoreApp.Web.Controllers;
 
 public class HomeController : Controller
 {
+    public int PageSize = 3;
     private readonly IStoreRepository _storeRepository;
     public HomeController(IStoreRepository storeRepository)
     {
         _storeRepository = storeRepository;
     }
     // GET: HomeController
-    public IActionResult Index()
+    public IActionResult Index(int page = 1)
     {
-        var products = _storeRepository.Products.Select(p => new ProductViewModel
+        var products = _storeRepository
+        .Products
+        .Skip((page -1) * PageSize) // 1 - 1 => 0 * 3 => "0", 2 - 1 => 1 * 3 => "3", 3 - 1 => 2 * 3 => "6"
+        .Take(PageSize)
+        .Select(p => new ProductViewModel
         {
             Id = p.Id,
             Name = p.Name,
             Description = p.Description,
             Category = p.Category,
             Price = p.Price
-        }).ToList();
-        return View(products);
+        })
+        .ToList();
+        return View(new ProductListViewModel 
+        { 
+            Products = products,
+            PageInfo = new PageInfo
+            {
+                TotalItems = _storeRepository.Products.Count(),
+                ItemsPerPage = PageSize
+            } 
+        });
     }
 
 }

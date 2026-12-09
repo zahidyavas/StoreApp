@@ -10,9 +10,4 @@ namespace StoreApp.Web.Models
         public string Category { get; set; } = string.Empty;
         public decimal Price { get; set; }
     }
-
-    public class ProductListViewModel
-    {
-        public IEnumerable<ProductViewModel> Products { get; set; } = Enumerable.Empty<ProductViewModel>();
-    }
 }

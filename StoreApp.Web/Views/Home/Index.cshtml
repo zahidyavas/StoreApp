@@ -1,11 +1,14 @@
 ﻿@model ProductListViewModel
 
-    <main class="container py-5">
+<main class="container py-5">
     <div class="mb-4">
         <h1 class="h2 mb-1">Products</h1>
         <p class="text-body-secondary mb-0">Browse our product collection.</p>
     </div>
-
+    @if(Model.Products.Count() == 0)
+    {
+        <p>Ürün bulunamadı.</p>
+    }
     <div class="row g-4">
         @foreach (var product in Model.Products)
         {
@@ -23,4 +26,14 @@
             </div>
         }
     </div>
+
+    <nav class="mt-5" aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+            @for (int i = 1; i <= Model.PageInfo.TotalPages; i++)
+            {
+                <li class="page-item @(i == ViewData["CurrentPage"] as int? ? "active" : "")">
+                    <a class="page-link" href="@Url.Action("Index", new { page = i })">@i</a>
+                </li>
+            }
+        </ul>
 </main>
