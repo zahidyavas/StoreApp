@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using StoreApp.Data.Abstract;
+using StoreApp.Web.Models;
 
 namespace StoreApp.Web.Controllers;
 
@@ -13,7 +14,15 @@ public class HomeController : Controller
     // GET: HomeController
     public IActionResult Index()
     {
-        return View();
+        var products = _storeRepository.Products.Select(p => new ProductViewModel
+        {
+            Id = p.Id,
+            Name = p.Name,
+            Description = p.Description,
+            Category = p.Category,
+            Price = p.Price
+        }).ToList();
+        return View(products);
     }
 
 }
