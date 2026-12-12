@@ -56,4 +56,4 @@ nunit-*.xml
 #SQLite database files
 *.db
 *.db-shm
-*.sq-wal
+*.db-wal
