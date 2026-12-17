@@ -24,7 +24,7 @@ public class HomeController : Controller
             Id = p.Id,
             Name = p.Name,
             Description = p.Description,
-            Category = p.Category,
+            Category = string.Join(", ", p.Categories.Select(c => c.Name)),
             Price = p.Price
         })
         .ToList();
@@ -41,4 +41,3 @@ public class HomeController : Controller
     }
 
 }
-

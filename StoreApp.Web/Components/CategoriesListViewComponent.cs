@@ -13,6 +13,6 @@ public class CategoriesListViewComponent : ViewComponent
     }
     public IViewComponentResult Invoke()
     {
-        return View(_storeRepository.Products.Select(p => p.Category).Distinct().OrderBy(c => c));
+        return View(_storeRepository.Categories.Select(c => c.Name).OrderBy(n => n).ToList());
     }
 }

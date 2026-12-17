@@ -14,22 +14,60 @@ partial class StoreDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261209172800_InitialCreate";
+    public override string LastMigrationId => "20261217183142_AddCategories";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder.HasAnnotation("ProductVersion", "11.0.1");
 
-        modelBuilder.Entity("StoreApp.Data.Concrete.Product", b =>
+        modelBuilder.Entity("StoreApp.Data.Concrete.Category", b =>
             {
                 b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("INTEGER");
 
-                b.Property<string>("Category")
+                b.Property<string>("Name")
                     .IsRequired()
                     .HasColumnType("TEXT");
+
+                b.Property<string>("Url")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.HasKey("Id");
+
+                b.HasIndex("Url")
+                    .IsUnique();
+
+                b.ToTable("Categories");
+
+                b.HasData(
+                    new
+                    {
+                        Id = 1,
+                        Name = "Telefon",
+                        Url = "telefon"
+                    },
+                    new
+                    {
+                        Id = 2,
+                        Name = "Laptop",
+                        Url = "laptop"
+                    },
+                    new
+                    {
+                        Id = 3,
+                        Name = "Kulaklık",
+                        Url = "kulaklık"
+                    });
+            });
+
+        modelBuilder.Entity("StoreApp.Data.Concrete.Product", b =>
+            {
+                b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER");
 
                 b.Property<string>("Description")
                     .IsRequired()
@@ -50,7 +88,6 @@ partial class StoreDbContextModelSnapshot : ModelSnapshot
                     new
                     {
                         Id = 1,
-                        Category = "",
                         Description = "The latest iPhone model with advanced features and improved performance.",
                         Name = "Apple iPhone 15",
                         Price = 999.99m
@@ -58,7 +95,6 @@ partial class StoreDbContextModelSnapshot : ModelSnapshot
                     new
                     {
                         Id = 2,
-                        Category = "",
                         Description = "A high-end Android smartphone with a stunning display and powerful camera.",
                         Name = "Samsung Galaxy S23",
                         Price = 899.99m
@@ -66,7 +102,6 @@ partial class StoreDbContextModelSnapshot : ModelSnapshot
                     new
                     {
                         Id = 3,
-                        Category = "",
                         Description = "Noise-canceling wireless headphones with exceptional sound quality.",
                         Name = "Sony WH-1000XM4",
                         Price = 349.99m
@@ -74,7 +109,6 @@ partial class StoreDbContextModelSnapshot : ModelSnapshot
                     new
                     {
                         Id = 4,
-                        Category = "",
                         Description = "A premium ultrabook with a sleek design and excellent performance.",
                         Name = "Dell XPS 13",
                         Price = 1199.99m
@@ -82,7 +116,6 @@ partial class StoreDbContextModelSnapshot : ModelSnapshot
                     new
                     {
                         Id = 5,
-                        Category = "",
                         Description = "A powerful laptop with a high-resolution Retina display and long battery life.",
                         Name = "Apple MacBook Pro",
                         Price = 1999.99m
@@ -90,11 +123,72 @@ partial class StoreDbContextModelSnapshot : ModelSnapshot
                     new
                     {
                         Id = 6,
-                        Category = "",
                         Description = "A flagship Android smartphone with a clean interface and great camera capabilities.",
                         Name = "Google Pixel 7",
                         Price = 799.99m
                     });
+            });
+
+        modelBuilder.Entity("StoreApp.Data.Concrete.ProductCategory", b =>
+            {
+                b.Property<int>("CategoryId")
+                    .HasColumnType("INTEGER");
+
+                b.Property<int>("ProductId")
+                    .HasColumnType("INTEGER");
+
+                b.HasKey("CategoryId", "ProductId");
+
+                b.HasIndex("ProductId");
+
+                b.ToTable("ProductCategory");
+
+                b.HasData(
+                    new
+                    {
+                        CategoryId = 1,
+                        ProductId = 1
+                    },
+                    new
+                    {
+                        CategoryId = 1,
+                        ProductId = 2
+                    },
+                    new
+                    {
+                        CategoryId = 3,
+                        ProductId = 3
+                    },
+                    new
+                    {
+                        CategoryId = 2,
+                        ProductId = 4
+                    },
+                    new
+                    {
+                        CategoryId = 2,
+                        ProductId = 5
+                    },
+                    new
+                    {
+                        CategoryId = 1,
+                        ProductId = 6
+                    });
+            });
+
+        modelBuilder.Entity("StoreApp.Data.Concrete.ProductCategory", b =>
+            {
+                b.HasOne("StoreApp.Data.Concrete.Category", null)
+                    .WithMany()
+                    .HasForeignKey("CategoryId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("StoreApp.Data.Concrete.Product", null)
+                    .WithMany()
+                    .HasForeignKey("ProductId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
             });
 #pragma warning restore 612, 618
     }
