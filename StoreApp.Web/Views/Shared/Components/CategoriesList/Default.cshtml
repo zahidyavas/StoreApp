@@ -1,9 +1,9 @@
-﻿@model IEnumerable<string>
+﻿@model IEnumerable<CategoryViewModel>
 
 <div class="d-grid gap-2">
     <a class="btn btn-outline-secondary" asp-action="Index" asp-controller="Home">All</a>
     @foreach (var category in Model)
     {
-        <a class="btn btn-outline-secondary" asp-action="Index" asp-controller="Home">@category</a>
+        <a class="btn btn-outline-secondary" asp-action="Index" asp-controller="Home">@category.Name</a>
     }
 </div>
