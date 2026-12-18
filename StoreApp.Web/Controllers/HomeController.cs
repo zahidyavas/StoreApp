@@ -13,10 +13,22 @@ public class HomeController : Controller
         _storeRepository = storeRepository;
     }
     // GET: HomeController
-    public IActionResult Index(int page = 1)
+    // category: adresteki {category?} bölümünden gelir (product/telefon => "telefon"), adreste yoksa null olur
+    public IActionResult Index(string? category, int page = 1)
     {
-        var products = _storeRepository
-        .Products
+        // Sorgu burada sadece tanımlanır, veritabanında ToList() ve Count() çağrılınca çalışır
+        var query = _storeRepository.Products;
+
+        // Kategori seçilmemişse filtre uygulanmaz, tüm ürünler listelenir
+        if (!string.IsNullOrEmpty(category))
+        {
+            // Bir ürünün birden fazla kategorisi olabilir, en az birinin Url'i eşleşiyorsa ürün listeye alınır
+            query = query.Where(p => p.Categories.Any(c => c.Url == category));
+        }
+
+        var products = query
+        // Skip/Take her sayfada tutarlı sonuç versin diye sabit bir sıralama gerekir
+        .OrderBy(p => p.Id)
         .Skip((page -1) * PageSize) // 1 - 1 => 0 * 3 => "0", 2 - 1 => 1 * 3 => "3", 3 - 1 => 2 * 3 => "6"
         .Take(PageSize)
         .Select(p => new ProductViewModel
@@ -24,6 +36,7 @@ public class HomeController : Controller
             Id = p.Id,
             Name = p.Name,
             Description = p.Description,
+            // Ürünün kategori adlarını tek metinde birleştirir, örneğin "Telefon, Laptop"
             Category = string.Join(", ", p.Categories.Select(c => c.Name)),
             Price = p.Price
         })
@@ -34,7 +47,8 @@ public class HomeController : Controller
             PageInfo = new PageInfo
             {
                 CurrentPage = page,
-                TotalItems = _storeRepository.Products.Count(),
+                // Filtrelenmiş ürün sayısı, sayfa sayısı seçili kategoriye göre hesaplanır
+                TotalItems = query.Count(),
                 ItemsPerPage = PageSize
             } 
         });

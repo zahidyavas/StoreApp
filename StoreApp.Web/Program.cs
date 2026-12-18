@@ -15,6 +15,13 @@ builder.Services.AddScoped<IStoreRepository, EFStoreRepository>();
 var app = builder.Build();
 
 app.UseStaticFiles();
+
+// products/telefon => kategoriye göre filtreleme için route tanımlaması
+app.MapControllerRoute("products_in_category", "product/{category?}", new { controller = "Home", action = "Index" });
+
+// iphone-18 => ürün detay sayfası için route tanımlaması
+app.MapControllerRoute("product-details", "{name}", new { controller = "Home", action = "Details"});
+
 app.MapDefaultControllerRoute();
 
 app.Run();
